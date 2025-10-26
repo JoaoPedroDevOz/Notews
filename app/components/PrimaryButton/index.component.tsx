@@ -23,7 +23,7 @@ export const PrimaryButton = ({
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: "#B872FF",
+    backgroundColor: "#1B4965",
     padding: 8,
     borderRadius: 10,
     flexDirection: "row",
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     textAlign: "center",
-    color: "#021123",
+    color: "#ffffffff",
     fontSize: 18,
   },
   outlineButtonText: {

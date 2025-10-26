@@ -1,9 +1,10 @@
 import React from "react";
-import { View, Text, StyleSheet, Pressable, Image } from "react-native";
+import { View, Text, StyleSheet, Pressable, Image, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import * as Animatable from "react-native-animatable";
 
-const backgroundImage= '@/assets/images/background-tela-inicial.webp';
+const backgroundImage = "@/assets/images/background-tela-inicial.webp";
 
 export default function HomeScreen() {
   return (
@@ -16,20 +17,22 @@ export default function HomeScreen() {
         />
       </View>
 
-      <View style={styles.content}>
-        <Text style={styles.title}>BEM-VINDO</Text>
-        <Text style={styles.subtitle}>
-          Crie história, metas e seus objetivos
-        </Text>
-      </View>
+      <Animatable.View style={styles.content} animation="fadeInUp">
+        <View>
+          <Text style={styles.title}>BEM-VINDO</Text>
+          <Text style={styles.subtitle}>
+            Crie história, metas e seus objetivos
+          </Text>
+        </View>
 
-      <Pressable
-        style={styles.button}
-        onPress={() => router.navigate("/screens/login")}
-      >
-        <Text style={styles.buttonText}>Continue</Text>
-        <Ionicons name="arrow-forward" size={16} color="#fff" />
-      </Pressable>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => router.navigate("/screens/login")}
+        >
+          <Text style={styles.buttonText}>Continue</Text>
+          <Ionicons name="arrow-forward" size={16} color="#fff" />
+        </TouchableOpacity>
+      </Animatable.View>
     </View>
   );
 }
@@ -55,7 +58,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     justifyContent: "flex-start",
-    marginTop: "115%", 
+    marginTop: "115%",
     paddingHorizontal: 24,
   },
   title: {

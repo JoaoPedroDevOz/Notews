@@ -1,6 +1,5 @@
-import { EmailInput } from "@/app/components/EmailInput/index.component";
-import { PasswordInput } from "@/app/components/PasswordInput/index.component";
 import { PrimaryButton } from "@/app/components/PrimaryButton/index.component";
+import { PrimaryInput } from "@/app/components/PrimaryInput/index.component";
 import { router } from "expo-router";
 import {
   Keyboard,
@@ -23,9 +22,12 @@ export default function Index() {
         <View style={styles.container}>
           <Text>Cadastro</Text>
           <View style={styles.innerInputs}>
-            <EmailInput></EmailInput>
-            <PasswordInput placeholder="Digite sua senha"></PasswordInput>
-            <PasswordInput placeholder="Confirme sua senha"></PasswordInput>
+            <PrimaryInput placeholder="Digite seu nome completo" ></PrimaryInput>
+            <PrimaryInput placeholder="Digite seu apelido"></PrimaryInput>
+            <PrimaryInput placeholder="Digite sua data de nascimento"></PrimaryInput>
+            <PrimaryInput placeholder="Digite seu email" keyboardType="email-address"></PrimaryInput>
+            <PrimaryInput placeholder="Digite sua senha" secureTextEntry={true}></PrimaryInput>
+            <PrimaryInput placeholder="Confirme sua senha" secureTextEntry={true}></PrimaryInput>
           </View>
 
           <PrimaryButton title="CRIAR CONTA"></PrimaryButton>
