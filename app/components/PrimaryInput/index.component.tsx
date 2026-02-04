@@ -1,7 +1,17 @@
 import React, { useState } from "react";
-import { TextInput, StyleSheet, View, KeyboardTypeOptions } from "react-native";
+import { TextInput, StyleSheet, KeyboardTypeOptions } from "react-native";
 
-export const PrimaryInput = ({placeholder, keyboardType, secureTextEntry = false}: {placeholder: string, keyboardType?: KeyboardTypeOptions, secureTextEntry?: boolean}) => {
+export type PrimaryInputType = {
+  placeholder: string;
+  keyboardType?: KeyboardTypeOptions;
+  secureTextEntry?: boolean;
+};
+
+export const PrimaryInput = ({
+  placeholder,
+  keyboardType,
+  secureTextEntry = false,
+}: PrimaryInputType) => {
   const [value, setValue] = useState("");
 
   return (

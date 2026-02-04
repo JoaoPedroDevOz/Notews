@@ -2,6 +2,7 @@ import { PrimaryButton } from "@/app/components/PrimaryButton/index.component";
 import { PrimaryInput } from "@/app/components/PrimaryInput/index.component";
 import { IconFaceBook, IconGoogle } from "@/assets/icons/index.asset";
 import { router } from "expo-router";
+import React from "react";
 import {
   Image,
   Keyboard,
@@ -14,12 +15,13 @@ import {
   View,
 } from "react-native";
 import * as Animatable from "react-native-animatable";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   const backgroundImage = require("@/assets/images/background-tela-login.webp");
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Image style={styles.image} source={backgroundImage} resizeMode="cover" />
 
       <KeyboardAvoidingView
@@ -33,14 +35,17 @@ export default function Index() {
             style={styles.formContent}
           >
             <Text style={styles.title}>BEM-VINDO</Text>
+            <Text style={styles.subtitle}>
+              Entre para criar suas histórias.
+            </Text>
 
-            <Text>Email</Text>
+            <Text style={styles.hintText}>Email</Text>
             <PrimaryInput
               placeholder="Digite seu email..."
               keyboardType="email-address"
             />
 
-            <Text>Senha</Text>
+            <Text style={styles.hintText}>Senha</Text>
             <PrimaryInput
               placeholder="Digite sua senha..."
               secureTextEntry={true}
@@ -55,7 +60,11 @@ export default function Index() {
         </TouchableWithoutFeedback>
       </KeyboardAvoidingView>
 
-      <Animatable.View animation="fadeInUp" duration={1000} style={styles.footer}>
+      <Animatable.View
+        animation="fadeInUp"
+        duration={800}
+        style={styles.footer}
+      >
         <Text style={styles.complementLoginText}>Ou faça o login com:</Text>
 
         <View style={styles.buttonsContent}>
@@ -63,14 +72,16 @@ export default function Index() {
           <PrimaryButton icon={<IconFaceBook />} style={styles.button} />
         </View>
 
-        <Pressable onPress={() => router.push("/screens/subscribe")}>
-          <Text style={styles.complementLoginText}>
-            Ainda não tem conta?{" "}
-            <Text style={styles.textColorRouter}>Registre-se</Text>
-          </Text>
-        </Pressable>
+        <View style={styles.footerText}>
+          <Pressable onPress={() => router.push("/screens/subscribe")}>
+            <Text style={styles.complementLoginText}>
+              Ainda não tem conta?{" "}
+              <Text style={styles.textColorRouter}>Registre-se</Text>
+            </Text>
+          </Pressable>
+        </View>
       </Animatable.View>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -87,28 +98,39 @@ const styles = StyleSheet.create({
   keyboardView: {
     flex: 1,
     justifyContent: "flex-end",
-    alignContent: "center",
   },
   formContent: {
     paddingHorizontal: 24,
-    marginBottom: 15,
+    marginBottom: 10,
     gap: 10,
-  },
-  footer: {
-    paddingHorizontal: 24,
-    marginBottom: "35%",
-    zIndex: 2,
   },
   title: {
     fontSize: 26,
     fontWeight: "700",
     color: "#111",
-    marginBottom: 10,
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 14,
+    color: "#11111191",
+    marginBottom: 5,
+    textAlign: "center",
+  },
+  hintText: {
+    color: "#111",
   },
   forgotPasswordText: {
     textAlign: "right",
     marginBottom: 15,
     color: "#ff8080ff",
+  },
+  footer: {
+    paddingHorizontal: 24,
+    marginBottom: "25%",
+    zIndex: 2,
+  },
+  footerText: {
+    justifyContent: "flex-end",
   },
   complementLoginText: {
     textAlign: "center",
